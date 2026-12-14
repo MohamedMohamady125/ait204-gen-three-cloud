@@ -1,0 +1,5 @@
+# Streamlit Community Cloud (dashboard tier only)
+streamlit>=1.42
+requests>=2.32
+pandas>=2.3
+pillow>=10
