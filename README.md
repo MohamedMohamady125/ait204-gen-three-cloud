@@ -104,7 +104,10 @@ pytest                     # round-trip test runs when SUPABASE_* are set
 The comparison table in the dashboard's **Evaluation** tab is sourced
 live from `gen.runs`; the numbers below are a snapshot of the same rows.
 
-<!-- METRICS_TABLE -->
+| model | FID ↓ (1,024 vs 10k test) | IS ↑ (10 splits) | train time | sampling cost |
+|---|---|---|---|---|
+| VAE | **39.93** (seeds 2026/27/28: 39.93, 38.75, 39.00 — spread 1.18) | **2.08 ± 0.11** | 108 s | 1 decoder pass (~6 ms/image measured on the deployed CPU) |
+| DDPM | 44.80 (single seed; each re-estimate costs 1,024 × 200 UNet passes) | 1.91 ± 0.07 | 371 s | 1 UNet pass per denoising step (~37 ms/step measured) |
 
 ## API
 
@@ -136,19 +139,29 @@ the round-trip test skips itself when Supabase secrets are absent.
 
 ## Engineering analysis and justification
 
-**(a) Which model produced sharper images.** The DDPM, and the gap is
-visible before any metric is computed: in the side-by-side gallery the
-DDPM's strokes have hard edges while the VAE's are soft. The cause
-is in the objectives, not the architectures. The VAE maximizes the
-ELBO, whose reconstruction term is an expectation over the approximate
-posterior: the decoder is rewarded for the *average* image consistent
-with a latent code, and averages of plausible digits are smooth, so
-blur is not a bug but the optimum of the loss. The DDPM never faces
-that averaging problem. Each training step asks only "what noise was
-added to this image at this step?" — a local, well-conditioned
-regression — and sampling composes two hundred of those small
-corrections. The quantitative gap in the FID column of the evaluation
-table says the same thing the eye does.
+**(a) Which model produced sharper images.** Sharper, the DDPM — and
+the distinction between *sharper* and *better* is the most instructive
+result in this product, because my FID table refuses to flatter the
+sharper model. In the side-by-side gallery the DDPM's strokes have
+hard edges while the VAE's are soft, and the causes are in the
+objectives, not the architectures. The VAE maximizes the ELBO, whose
+reconstruction term is an expectation over the approximate posterior:
+the decoder is rewarded for the *average* image consistent with a
+latent code, and averages of plausible digits are smooth, so blur is
+not a bug but the optimum of the loss. The DDPM never faces that
+averaging problem — each training step is a local, well-conditioned
+regression ("what noise was added at this step?") and sampling
+composes two hundred small corrections, which is where the crisp
+edges come from. But sharpness is a *local* property, and FID is a
+*global* one: my 10-epoch, 32-channel UNet produces crisp strokes
+assembled into occasionally malformed digits (visible in
+[`docs/ddpm_samples.png`](docs/ddpm_samples.png)), and FID punishes a
+wrong shape harder than a soft edge. Hence the honest table: VAE FID
+39.93 beats DDPM FID 44.80 at this training budget, while the eye
+still calls the DDPM sharper. With a deeper UNet and more epochs the
+DDPM ordering flips — that is the published literature's result — but
+I report the model I actually deployed, not the one I could have
+trained.
 
 **(b) Which was faster to sample from.** The VAE, by two to three
 orders of magnitude, and structurally so: one decoder pass produces a
@@ -175,25 +188,28 @@ to converge reliably. The honest ranking on this dataset: VAE and DDPM
 tied on stability, with the DDPM paying its cost at sampling time, not
 training time.
 
-**(d) What the FID/IS gap actually means here.** Less than the raw
-numbers suggest, and the dashboard says so next to the table. FID
-measures the Fréchet distance between Gaussian fits of Inception-v3
-features — a network trained on ImageNet photographs, not handwritten
-digits. On MNIST it still ranks models sensibly (blurry VAE output
-genuinely sits farther from the test-set feature distribution than
-crisp DDPM output), so the *ordering* is meaningful. The *absolute*
-values are not comparable to natural-image benchmarks, and Inception
-Score is weaker still on MNIST: it rewards outputs that an
-ImageNet classifier finds confidently classifiable and diverse, neither
-notion native to digits. That is why the table reports IS with its
-10-split standard deviation, why the VAE's FID is re-estimated under
-three sampling seeds (the spread is recorded in the run notes), and why
-the DDPM's FID is honestly labeled a single-seed estimate — each
-re-estimate costs 1,024 × 200 UNet passes, and stating that cost beats
-hiding the uncertainty. The defensible claim is comparative: on this
-dataset, under this protocol, the DDPM's samples are measurably closer
-to the real distribution, and the VAE buys its speed with exactly the
-blur the ELBO predicts.
+**(d) What the FID/IS gap actually means here.** The measured gap —
+VAE 39.93 vs DDPM 44.80, a difference of 4.9 against a 3-seed VAE
+spread of 1.18 — means something narrower than "which model is
+better": it means that *at this training budget*, globally coherent
+but soft digits sit closer to the test distribution's Inception
+statistics than crisp but occasionally malformed ones. FID is the
+Fréchet distance between Gaussian fits of Inception-v3 features, and
+that network was trained on ImageNet photographs, not digits, so the
+absolute values are not comparable to natural-image benchmarks; both
+IS scores (2.08 ± 0.11 and 1.91 ± 0.07) are compressed into a band
+where an ImageNet classifier finds all MNIST digits about equally
+confusing, which is why IS barely separates the models and why I
+report its 10-split std rather than pretend precision. The gap of 4.9
+is comfortably outside the seed-to-seed spread of 1.18, so the
+ordering is real and not sampling noise — but it is an ordering of
+*my two checkpoints under this protocol*, not of the model families:
+the DDPM lost on global shape errors that more epochs and a wider
+UNet are known to fix, while no amount of VAE training removes the
+blur, because the blur is the optimum of the ELBO. That asymmetry —
+one model's weakness is budget, the other's is structural — is the
+actual finding, and it is only visible because the uncertainty is on
+the table instead of hidden.
 
 ## Ethical reflection
 
