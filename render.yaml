@@ -1,0 +1,17 @@
+# Render.com blueprint for the FastAPI tier. The service currently runs on
+# Railway because my Render account was auto-suspended at signup (appeal
+# filed); this file deploys the identical Docker service to Render once the
+# account is restored.
+services:
+  - type: web
+    name: gen-provenance-api
+    env: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: PROVENANCE_SIGNING_KEY
+        sync: false

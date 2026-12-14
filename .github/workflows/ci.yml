@@ -1,0 +1,27 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install CPU torch and dependencies
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.5.1
+          pip install fastapi uvicorn requests pillow cryptography numpy pytest httpx
+      - name: Run tests
+        env:
+          # Any 32-byte hex key works for signing in CI; the production key
+          # lives only in the Railway environment.
+          PROVENANCE_SIGNING_KEY: "0000000000000000000000000000000000000000000000000000000000000001"
+          # Supabase secrets are not exposed to CI; the round-trip test
+          # skips itself when they are absent.
+        run: pytest -q
