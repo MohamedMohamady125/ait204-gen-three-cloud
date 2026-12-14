@@ -4,7 +4,7 @@
 **Section:** CST-435 Lecture & Lab (solo submission)
 **GitHub:** https://github.com/MohamedMohamady125/ait204-gen-three-cloud
 **Streamlit Cloud URL:** (added after deploy)
-**API URL (FastAPI tier):** (added after deploy)
+**API URL (FastAPI tier):** https://ait204-gen-api-production.up.railway.app (interactive docs at [/docs](https://ait204-gen-api-production.up.railway.app/docs))
 **Hosting note:** The FastAPI service runs on Railway instead of Render.com. My Render account was auto-suspended at signup before any deploy; an appeal is filed. A ready [`render.yaml`](render.yaml) deploys the identical Docker service to Render once the account is restored.
 **Supabase project ref:** `miegngdzxmipbnldwrbn` (tables in the dedicated `gen` schema; the free tier caps active projects at two, so this assignment shares the project with its own isolated schema, exactly as the `nlp` and `seq` products do)
 **Migration:** [`db/migrations/001_init.sql`](db/migrations/001_init.sql)
