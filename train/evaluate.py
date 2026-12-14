@@ -80,7 +80,7 @@ def metrics_for(images_dir: Path, real: Path) -> dict:
     from torch_fidelity import calculate_metrics
     return calculate_metrics(input1=str(images_dir), input2=str(real),
                              fid=True, isc=True, isc_splits=10,
-                             batch_size=64, verbose=False)
+                             batch_size=64, cuda=False, verbose=False)
 
 
 def main() -> None:
