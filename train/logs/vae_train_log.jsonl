@@ -1,0 +1,15 @@
+{"epoch": 1, "train_neg_elbo": 165.85386388346353, "train_bce": 143.9836650878906, "train_kld": 21.87019920700391, "val_neg_elbo": 126.31836796875}
+{"epoch": 2, "train_neg_elbo": 123.05930861002604, "train_bce": 99.26963401692709, "train_kld": 23.789674662272134, "val_neg_elbo": 117.83615635986328}
+{"epoch": 3, "train_neg_elbo": 116.07300048828125, "train_bce": 92.080200390625, "train_kld": 23.992800044759115, "val_neg_elbo": 113.07066340332031}
+{"epoch": 4, "train_neg_elbo": 112.06934827473958, "train_bce": 87.95768094075521, "train_kld": 24.11166719563802, "val_neg_elbo": 109.87208798828125}
+{"epoch": 5, "train_neg_elbo": 109.76765732421875, "train_bce": 85.69573544921874, "train_kld": 24.071922094726563, "val_neg_elbo": 108.14333780517578}
+{"epoch": 6, "train_neg_elbo": 108.28859593098959, "train_bce": 84.2160970703125, "train_kld": 24.072498864746095, "val_neg_elbo": 106.91950249023438}
+{"epoch": 7, "train_neg_elbo": 107.3246801595052, "train_bce": 83.2050669189453, "train_kld": 24.119613151041666, "val_neg_elbo": 106.07999792480469}
+{"epoch": 8, "train_neg_elbo": 106.51331717122396, "train_bce": 82.39497176106771, "train_kld": 24.11834530843099, "val_neg_elbo": 105.35596618652343}
+{"epoch": 9, "train_neg_elbo": 105.91820392252605, "train_bce": 81.761346484375, "train_kld": 24.156857548014322, "val_neg_elbo": 104.91040412597657}
+{"epoch": 10, "train_neg_elbo": 105.36764563802083, "train_bce": 81.19647293294271, "train_kld": 24.171172823079427, "val_neg_elbo": 104.36504782714844}
+{"epoch": 11, "train_neg_elbo": 104.90148212890625, "train_bce": 80.74203051757813, "train_kld": 24.159451525878907, "val_neg_elbo": 104.22222221679688}
+{"epoch": 12, "train_neg_elbo": 104.5454032389323, "train_bce": 80.3522181233724, "train_kld": 24.193184916178385, "val_neg_elbo": 103.84859896240235}
+{"epoch": 13, "train_neg_elbo": 104.19572965494791, "train_bce": 80.01991098632813, "train_kld": 24.175818688964842, "val_neg_elbo": 103.36959672851563}
+{"epoch": 14, "train_neg_elbo": 103.900718359375, "train_bce": 79.70468618164062, "train_kld": 24.196032063802082, "val_neg_elbo": 103.285244921875}
+{"epoch": 15, "train_neg_elbo": 103.62441046549479, "train_bce": 79.41995198567709, "train_kld": 24.204458536783854, "val_neg_elbo": 102.79056499023437}
