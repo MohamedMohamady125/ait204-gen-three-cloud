@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.streamlit/
+data/
+.planning/
+.DS_Store
+train/logs/*.ckpt
