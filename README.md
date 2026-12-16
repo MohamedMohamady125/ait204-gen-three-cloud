@@ -8,7 +8,7 @@
 **Hosting note:** The FastAPI service runs on Railway instead of Render.com. My Render account was auto-suspended at signup before any deploy; an appeal is filed. A ready [`render.yaml`](render.yaml) deploys the identical Docker service to Render once the account is restored.
 **Supabase project ref:** `miegngdzxmipbnldwrbn` (tables in the dedicated `gen` schema; the free tier caps active projects at two, so this assignment shares the project with its own isolated schema, exactly as the `nlp` and `seq` products do)
 **Migration:** [`db/migrations/001_init.sql`](db/migrations/001_init.sql)
-**Product Presentation (video):** (link added after recording)
+**Product Presentation (video):** Part 1: https://www.loom.com/share/39019064703b48a1a1c4881c8e06d13d · Part 2: https://www.loom.com/share/9c5f3e03dd3f4d06bfc58c1e213cb3e2
 **Engineering Report:** in this README, [Engineering Report](#engineering-report) below
 
 ## Pitch: the customer scenario
